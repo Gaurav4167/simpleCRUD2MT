@@ -1,0 +1,61 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-body">
+                    <div>
+                        <strong>
+                            {{!isInEditMode ? 'Add Product' :  'Update Product'}}
+                        </strong>
+                    </div>
+                    <label for="pName"><b>Enter Product Name</b></label>
+                    <input #pNameRef class="form-control mb-4" id="pName" type="text">
+                    
+                    <label for="price"><b>Enter Price</b></label>
+                    <input #priceRef class="form-control mb-4" id="price" type="text">
+                    
+                    <label for="category"><b>Select Category</b></label>
+                    <select #categoryRef class="form-control mb-4" name="" id="category">
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Beuty">Beuty</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Stationary">Stationary</option>
+                    </select>
+                    
+                    <label for="content"><b>Enter Content</b></label>
+                    <input #contentRef class="form-control mb-4" id="content" type="text">
+                    
+                    <label for="path"><b>Paste Image Path</b></label>
+                    <input #pathRef class="form-control mb-4" id="path" type="text">
+
+                    <button (click)="onAddNewProduct()" *ngIf="!isInEditMode" mat-raised-button color="primary">Add Product</button>
+                    <button (click)="onUpdateProduct()" *ngIf="isInEditMode" mat-raised-button color="primary">Update Product</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-5" *ngFor="let product of products">
+            <div class="card w-100">
+                <div class="card-header">
+                    <strong> {{product.productName}} </strong>
+                </div>
+                <div class="card-body">
+                    <figure>
+                        <img [src]="product.image" alt="">
+                        <figcaption>
+                            {{product.content}}
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button (click)="onEditNewProduct(product)" mat-raised-button mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button (click)="onDeleteProduct(product.id)" mat-raised-button mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

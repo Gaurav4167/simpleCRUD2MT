@@ -1,0 +1,67 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div>
+                        <strong>
+                            {{!isInEditMode ? 'Add Movie' : 'Update Movie'}}
+                        </strong>
+                    </div>
+                    <label for="movieName"><b>Movie Name</b></label>
+                    <input #movieNameRef class="form-control mb-4" id="movieName" type="text">
+
+                    <label for="director"><b>Director</b></label>
+                    <input #directorRef class="form-control mb-4" id="director" type="text">
+
+                    <label for="releaseYear"><b>Enter Movie Release Year</b></label>
+                    <input #releaseYear class="form-control mb-4" id="releaseYear" type="number" placeholder="e.g 2026">
+                   
+
+                    <label for="rating"><b>Rating</b></label>
+                    <input #contentRef class="form-control mb-4" id="rating" type="text">
+
+                    <label for="path"><b>Paste Image Path</b></label>
+                    <input #pathRef class="form-control mb-4" id="path" type="text">
+
+                    <!-- <button (click)="onAddMovie()" *ngIf="!isInEditMode" mat-raised-button color="primary">Add
+                        Movie</button> -->
+                    <!-- <button (click)="onUpdateMovie()" *ngIf="isInEditMode" mat-raised-button color="primary">Update
+                        Movie</button> -->
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngFor="let movie of movies">
+            <div class="card">
+                <div class="card-header">
+                   <div class="d-flex justify-content-between">
+                        <strong> {{movie.movieName}}</strong>
+                        <div class="badge" 
+                        [ngClass]="{
+                            'badge-success' : movie.rating >= 7,
+                            'badge-warning' : movie.rating >= 5 && movie.rating < 7,
+                            'badge-danger' : movie.rating >= 3 && movie.rating < 5
+
+                        }"> {{movie.rating}}</div>
+                   </div>
+                </div>
+                <div class="card-body">
+                   <figure >
+                        <img [src]="movie.image" alt="">
+                        <figcaption>
+                          
+                        </figcaption>
+                   </figure>
+                </div>
+                <div class="card-footer">
+                    <button mat-raised-button mat-mini-fab> 
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-raised-button mat-mini-fab> 
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="mb-4">
+                        <strong>
+                            {{!isInEditMode ? 'Add Student' : 'Update Student'}}
+                        </strong>
+                    </div>
+
+                    <label for="sName"><b>Enter Student Name</b></label>
+                    <input #sNameRef id="sName" class="form-control mb-4" type="text">
+                    
+                    <label for="course"><b>Course</b></label>
+                    <input #courseRef id="course" class="form-control mb-4" type="text">
+                    
+                    <label for="fees"><b>Fees</b></label>
+                    <input #feesRef id="fees" class="form-control mb-4" type="text">
+                    
+                    <label for="degree"><b>Degree</b></label>
+                    <input #degreeRef id="degree" class="form-control mb-4" type="text">
+
+                    <label for="isActive"><b>Is Active</b></label>
+                    <select #isActive class="form-control mb-4" name="" id="isActive">
+                        <option value="yes">Yes</option>
+                        <option value="yes">No</option>
+                    </select>
+
+                    <button (click)="onAddNewStudent()" *ngIf="!isInEditMode" mat-raised-button color="primary">Add Student</button>
+                    <button (click)="onUpdateStudent()" *ngIf="isInEditMode" mat-raised-button color="primary">Update Student</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7 offset-md-1">
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Fees</th>
+                                <th>Degree</th>
+                                <th>Is Active</th>
+                                <th>Edit</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let student of students; let i = index">
+                                <td> {{i+1}} </td>
+                                <td> {{student.sName}} </td>
+                                <td> {{student.course}} </td>
+                                <td> {{student.fees}} </td>
+                                <td> {{student.degree}} </td>
+                                <td>  <span class="badge" [ngClass]="{
+                                    'badge-success' : student.isActive,
+                                    'badge-danger' : !student.isActive
+                                }">{{student.isActive ? "Yes" : "No"}}</span> </td>
+                                <td> <button (click)="onEditStudent(student)" color="primary" mat-raised-button mat-mini-fab>
+                                    <mat-icon>edit</mat-icon>
+                                </button> </td>
+                                <td> <button  (click)="onDeleteStudent(student.id)"  color="warn" mat-raised-button mat-mini-fab>
+                                    <mat-icon>delete</mat-icon>
+                                </button> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
